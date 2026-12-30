@@ -10,7 +10,7 @@ repeaters, timed sequences, doors/buttons, and menu/end-game flow.
 - `upgrade/ue58` is retained as a separate upgrade branch; `feature-dev` is no
   longer the UE 5.5 checkpoint.
 - Project file: `unmasked/unmasked.uproject`.
-- Main map: `/Game/FirstPerson/Maps/MainLevel`.
+- Main map: `/Game/Maps/MainLevel`.
 - Game logic and assets are under `unmasked/Content/`.
 
 Open the project with UE 5.8. Keep an independent rollback baseline before
@@ -19,16 +19,21 @@ bulk-resaving assets; UE 5.8 assets may not be compatible with UE 5.5.
 ## Enhanced Input
 
 The project uses Unreal's Enhanced Input system. Mapping contexts and actions
-are in `Content/FirstPerson/Input/`:
+are in `Content/Input/`:
 
 - `IMC_Movement` — movement, look, and jump mappings.
 - `IMC_Shooting` — `IA_Shoot` and `IA_Reload` mappings.
 
 ## Content layout
 
-- `Content/FirstPerson/` — player character, weapon, game mode, input, and map.
-- `Content/Blueprints/` — sound, repeater, projectile, time, menu, and end logic.
-- `Content/LevelPrototyping/` — doors, buttons, moving platforms, and prototype audio/assets.
+- `Content/Core/` — game mode, player character, and weapon component Blueprints.
+- `Content/Gameplay/` — `Sound/` (sound generator, repeater, projectile), `Interactables/` (doors, buttons, moving platform), and `Flow/` (`BP_Time`, `BP_End`).
+- `Content/Input/` — Enhanced Input mapping contexts and `Actions/`.
+- `Content/Maps/` — `MainLevel`.
+- `Content/UI/` — `WB_MainMenu`.
+- `Content/Audio/` — `BGM/` and `SFX/`.
+- `Content/Art/` — game-specific `Materials/` and `Meshes/`.
+- `Content/Template/` — isolated UE template and greybox assets (`FirstPerson`, `FirstPersonArms`, `FPWeapon`, `LevelPrototyping`).
 
 ## Unreal MCP (optional)
 
