@@ -1,7 +1,7 @@
 # Unmasked — GGJ 2026
 
-`Unmasked` is a first-person Unreal Engine game prototype. Gameplay is built in
-Blueprints and includes movement, shooting/projectiles, sound generators and
+`Unmasked` is a first-person Unreal Engine game prototype built with **C++ and
+Blueprints**, featuring movement, shooting/projectiles, sound generators and
 repeaters, timed sequences, doors/buttons, and menu/end-game flow.
 
 ## Engine and project
@@ -10,10 +10,14 @@ repeaters, timed sequences, doors/buttons, and menu/end-game flow.
 - `upgrade/ue58` is retained as a separate upgrade branch; `feature-dev` is no
   longer the UE 5.5 checkpoint.
 - Project file: `unmasked/unmasked.uproject`.
+- C++ module: `unmasked/Source/unmasked/` (`unmasked` runtime module).
 - Main map: `/Game/Maps/MainLevel`.
-- Game logic and assets are under `unmasked/Content/`.
+- Game logic and assets are under `unmasked/Source/` and `unmasked/Content/`.
 
-Open the project with UE 5.8. Keep an independent rollback baseline before
+Open the project with UE 5.8 (Visual Studio with MSVC C++ tools and Windows SDK
+is required to compile the C++ module). Generate IDE files from Unreal Editor or
+`UnrealBuildTool -projectfiles`, and build `unmaskedEditor Win64 Development`
+before launching if needed. Keep an independent rollback baseline before
 bulk-resaving assets; UE 5.8 assets may not be compatible with UE 5.5.
 
 ## Enhanced Input

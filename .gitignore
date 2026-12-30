@@ -39,6 +39,7 @@ unmasked/**/*.ipa
 unmasked/**/*.xcodeproj
 unmasked/**/*.xcworkspace
 unmasked/**/*.sln
+unmasked/**/*.slnx
 unmasked/**/*.suo
 unmasked/**/*.opensdf
 unmasked/**/*.sdf
