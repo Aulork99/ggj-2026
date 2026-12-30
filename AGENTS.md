@@ -3,10 +3,10 @@
 ## Project facts
 
 - Unreal Engine **5.8** on the active `feature-dev` gameplay branch. `upgrade/ue58` is a separate upgrade branch; `feature-dev` is no longer the UE 5.5 checkpoint.
-- Blueprint-only project; there is no game C++ source directory.
+- Hybrid **C++ + Blueprint** project; the primary runtime module lives under `unmasked/Source/unmasked/` (`unmasked.Target.cs`, `unmaskedEditor.Target.cs`, `unmasked.Build.cs`).
 - Project file: `unmasked/unmasked.uproject`.
 - Default map: `/Game/Maps/MainLevel`.
-- Game logic and content assets live under `unmasked/Content/`.
+- Game C++ source lives under `unmasked/Source/` and content assets live under `unmasked/Content/`.
 
 ## Main content areas
 
@@ -30,7 +30,9 @@
 
 ## Opening and validating
 
-- Open `unmasked/unmasked.uproject` with UE 5.8. Keep an independent rollback baseline before bulk asset resaves; do not save UE 5.8 assets into an older-engine branch.
+- Open `unmasked/unmasked.uproject` with UE 5.8. Building C++ changes requires Visual Studio with MSVC C++ tools and the Windows SDK. Keep an independent rollback baseline before bulk asset resaves; do not save UE 5.8 assets into an older-engine branch.
+- Build the editor module from the command line with UE 5.8's `Build.bat` (use an absolute path for `-Project`):
+  `Build.bat unmaskedEditor Win64 Development -Project="<repo-root>/unmasked/unmasked.uproject" -WaitMutex`
 - `ModelingToolsEditorMode`, `ModelContextProtocol`, and `AllToolsets` are enabled in the project.
 - There is no CI or automated game-test suite. Compile affected Blueprints and test behavior with Play In Editor, especially movement, weapon attachment/fire, projectile behavior, sound generation/repeaters, doors, and end/menu flow.
 
